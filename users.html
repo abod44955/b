@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة الموظفين — بلغنا</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="page-admin">
+
+  <!-- DASHBOARD HEADER -->
+  <header class="d-header">
+    <div class="container">
+      <a href="dashboard.html" class="d-logo">
+        <img src="logo.png" alt="بلغنا" class="site-logo">
+      </a>
+      <div class="d-nav">
+        <div class="d-user-info">
+          <div class="d-user-avatar" id="adminInitials">م</div>
+          <span id="adminName">مدير النظام</span>
+        </div>
+        <button class="btn btn-ghost-dark btn-sm" onclick="doLogout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="dashboard.html"><i class="fas fa-home" style="margin-left:4px"></i>لوحة التحكم</a>
+      <span class="breadcrumb-sep"><i class="fas fa-chevron-left"></i></span>
+      <span class="breadcrumb-current">إدارة الموظفين</span>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="d-page-title" style="margin-bottom:24px">
+      <h1><i class="fas fa-users" style="margin-left:10px;color:var(--green)"></i>إدارة موظفي البلدية</h1>
+      <p>إضافة وإدارة الموظفين المختصين لتكليفهم بالبلاغات</p>
+    </div>
+
+    <div class="users-layout">
+
+      <!-- ADD USER FORM -->
+      <div>
+        <div class="d-card">
+          <div class="d-card-header">
+            <div class="d-card-header-icon"><i class="fas fa-user-plus"></i></div>
+            <h3>إضافة موظف جديد</h3>
+          </div>
+          <div class="d-card-body">
+            <div class="form-group">
+              <label class="form-label" for="userName">
+                <i class="fas fa-user" style="margin-left:6px;color:var(--green)"></i>
+                الاسم الكامل <span style="color:#ef4444">*</span>
+              </label>
+              <input
+                type="text"
+                id="userName"
+                class="form-control form-control-light"
+                placeholder="مثال: محمد أحمد العمري"
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userRole">
+                <i class="fas fa-briefcase" style="margin-left:6px;color:var(--green)"></i>
+                المسمى الوظيفي <span style="color:#ef4444">*</span>
+              </label>
+              <input
+                type="text"
+                id="userRole"
+                class="form-control form-control-light"
+                placeholder="مثال: مهندس صيانة، فني كهرباء…"
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="userDept">
+                <i class="fas fa-building" style="margin-left:6px;color:var(--green)"></i>
+                القسم <span style="color:#ef4444">*</span>
+              </label>
+              <select id="userDept" class="form-control form-control-light">
+                <option value="" disabled selected>اختر القسم</option>
+                <option value="قسم الطرق">قسم الطرق</option>
+                <option value="قسم الإنارة">قسم الإنارة</option>
+                <option value="قسم البيئة">قسم البيئة</option>
+                <option value="قسم المياه">قسم المياه</option>
+                <option value="قسم الحدائق">قسم الحدائق</option>
+                <option value="قسم المخالفات">قسم المخالفات</option>
+                <option value="قسم الطوارئ">قسم الطوارئ</option>
+                <option value="قسم آخر">قسم آخر</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary-dash btn-full btn-lg" onclick="addUserFromForm()">
+              <i class="fas fa-user-plus"></i> إضافة الموظف
+            </button>
+
+            <!-- Quick fill suggestions -->
+            <div style="margin-top:20px;border-top:1px solid var(--lt-border);padding-top:16px">
+              <p style="font-size:12px;color:var(--lt-text-dim);margin-bottom:10px">إضافة سريعة:</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="btn btn-ghost-dark btn-sm" style="justify-content:flex-start;font-size:12px" onclick="quickAdd('سعيد محمد','مهندس طرق','قسم الطرق')">
+                  <i class="fas fa-plus" style="color:var(--green);margin-left:6px"></i> سعيد محمد — مهندس طرق
+                </button>
+                <button class="btn btn-ghost-dark btn-sm" style="justify-content:flex-start;font-size:12px" onclick="quickAdd('ليلى إبراهيم','فنية نظافة','قسم البيئة')">
+                  <i class="fas fa-plus" style="color:var(--green);margin-left:6px"></i> ليلى إبراهيم — فنية نظافة
+                </button>
+                <button class="btn btn-ghost-dark btn-sm" style="justify-content:flex-start;font-size:12px" onclick="quickAdd('عمر خالد','فني صيانة','قسم الطوارئ')">
+                  <i class="fas fa-plus" style="color:var(--green);margin-left:6px"></i> عمر خالد — فني صيانة
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Departments info card -->
+        <div class="d-card" style="margin-top:20px">
+          <div class="d-card-header">
+            <div class="d-card-header-icon"><i class="fas fa-info-circle"></i></div>
+            <h3>معلومات الأقسام</h3>
+          </div>
+          <div class="d-card-body">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                <div style="width:32px;height:32px;background:rgba(59,130,246,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#3b82f6">
+                  <i class="fas fa-road"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600">قسم الطرق</div>
+                  <div style="color:var(--lt-text-muted);font-size:12px">طرق، أرصفة، حفر</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                <div style="width:32px;height:32px;background:rgba(245,158,11,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#f59e0b">
+                  <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600">قسم الإنارة</div>
+                  <div style="color:var(--lt-text-muted);font-size:12px">أعمدة الإنارة، كهرباء</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                <div style="width:32px;height:32px;background:rgba(16,185,129,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#10b981">
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600">قسم البيئة</div>
+                  <div style="color:var(--lt-text-muted);font-size:12px">نفايات، تنظيف، حدائق</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px">
+                <div style="width:32px;height:32px;background:rgba(6,182,212,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#06b6d4">
+                  <i class="fas fa-water"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600">قسم المياه</div>
+                  <div style="color:var(--lt-text-muted);font-size:12px">تسربات، صرف صحي</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- USERS TABLE -->
+      <div>
+        <div class="table-card">
+          <div class="table-card-header">
+            <div>
+              <span style="font-size:15px;font-weight:700">الموظفون المسجلون</span>
+              <span style="font-size:13px;color:var(--lt-text-muted);margin-right:8px">
+                (<span id="usersCount">0</span> موظف)
+              </span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الموظف</th>
+                  <th>الاسم</th>
+                  <th>المسمى الوظيفي</th>
+                  <th>القسم</th>
+                  <th style="text-align:left">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td colspan="5">
+                    <div class="empty-table">
+                      <i class="fas fa-spinner fa-spin"></i>جاري التحميل…
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Stats cards for employees -->
+        <div class="dashboard-stats">
+          <div class="stat-card" style="--accent:var(--green)">
+            <div class="stat-card-top">
+              <div class="stat-icon"><i class="fas fa-users"></i></div>
+              <div class="stat-num" id="empTotal">0</div>
+            </div>
+            <div class="stat-card-bottom">
+              <div class="stat-label">إجمالي الموظفين</div>
+              <div class="stat-sub">كل الموظفين المسجلين بالنظام</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#3b82f6">
+            <div class="stat-card-top">
+              <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+              <div class="stat-num" id="empAssigned">0</div>
+            </div>
+            <div class="stat-card-bottom">
+              <div class="stat-label">مكلف ببلاغات</div>
+              <div class="stat-sub">يتابعون بلاغات حالياً</div>
+            </div>
+          </div>
+          <div class="stat-card" style="--accent:#00d4c8">
+            <div class="stat-card-top">
+              <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+              <div class="stat-num" id="empActive">0</div>
+            </div>
+            <div class="stat-card-bottom">
+              <div class="stat-label">نشطون اليوم</div>
+              <div class="stat-sub">دخلوا النظام اليوم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!requireAuth()) return;
+
+      const user = getLoggedUser();
+      if (user) {
+        const nameEl = document.getElementById('adminName');
+        const initEl = document.getElementById('adminInitials');
+        if (nameEl) nameEl.textContent = user.name;
+        if (initEl) initEl.textContent = user.name.charAt(0);
+      }
+
+      initUsersPage();
+      updateEmpStats();
+    });
+
+    function updateEmpStats() {
+      const users   = getUsers();
+      const reports = getReports();
+      const assignedNames = new Set(reports.filter(r => r.assignedTo).map(r => r.assignedTo));
+
+      document.getElementById('empTotal').textContent    = users.length;
+      document.getElementById('empAssigned').textContent = users.filter(u => assignedNames.has(u.name)).length;
+      document.getElementById('empActive').textContent   = users.filter(u =>
+        reports.some(r => r.assignedTo === u.name && r.status === 'قيد التنفيذ')
+      ).length;
+    }
+
+    /* Patch renderUsersList to also refresh stats after each render */
+    const _renderUsersListOrig = window.renderUsersList;
+    window.renderUsersList = function() {
+      _renderUsersListOrig();
+      updateEmpStats();
+    };
+
+    function quickAdd(name, role, dept) {
+      document.getElementById('userName').value = name;
+      document.getElementById('userRole').value = role;
+      document.getElementById('userDept').value = dept;
+    }
+
+    function doLogout() {
+      logout();
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

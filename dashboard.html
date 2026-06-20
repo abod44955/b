@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — بلغنا</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="page-admin">
+
+  <!-- DASHBOARD HEADER -->
+  <header class="d-header">
+    <div class="container">
+      <a href="dashboard.html" class="d-logo">
+        <img src="logo.png" alt="بلغنا" class="site-logo">
+      </a>
+      <div class="d-nav">
+        <div class="d-user-info">
+          <div class="d-user-avatar" id="adminInitials">م</div>
+          <span id="adminName">مدير النظام</span>
+        </div>
+        <a href="users.html" class="btn btn-ghost-dark btn-sm">
+          <i class="fas fa-users"></i> <span>الموظفون</span>
+        </a>
+        <button class="btn btn-ghost-dark btn-sm" onclick="doLogout()">
+          <i class="fas fa-sign-out-alt"></i> <span>خروج</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container dashboard-main">
+
+    <!-- PAGE TITLE -->
+    <div class="d-page-title">
+      <h1><i class="fas fa-chart-bar" style="margin-left:10px;color:var(--green)"></i>لوحة تحكم البلدية</h1>
+      <p>مراقبة وإدارة جميع بلاغات المواطنين</p>
+    </div>
+
+    <!-- KPI STATS CARDS -->
+    <div class="d-section" style="padding-top:20px">
+      <div class="kpi-grid">
+
+        <!-- 1. Total -->
+        <div class="kpi-card kpi-total">
+          <p class="kpi-label">البلاغات المعروضة</p>
+          <span class="kpi-num" id="statTotal">0</span>
+          <p class="kpi-desc">إجمالي البلاغات المسجلة</p>
+        </div>
+
+        <!-- 2. Pending -->
+        <div class="kpi-card kpi-pending">
+          <p class="kpi-label">قيد الانتظار</p>
+          <span class="kpi-num" id="statPending">0</span>
+          <p class="kpi-desc">بلاغات تحتاج متابعة</p>
+        </div>
+
+        <!-- 3. In Progress -->
+        <div class="kpi-card kpi-progress">
+          <p class="kpi-label">قيد التنفيذ</p>
+          <span class="kpi-num" id="statProgress">0</span>
+          <p class="kpi-desc">بلاغات جارٍ معالجتها</p>
+        </div>
+
+        <!-- 4. Completed -->
+        <div class="kpi-card kpi-done">
+          <p class="kpi-label">مكتملة</p>
+          <span class="kpi-num" id="statDone">0</span>
+          <p class="kpi-desc">بلاغات تمّ إغلاقها</p>
+        </div>
+
+        <!-- 5. Emergency -->
+        <div class="kpi-card kpi-emergency">
+          <p class="kpi-label">طارئة مفتوحة</p>
+          <span class="kpi-num" id="statEmergency">0</span>
+          <p class="kpi-desc">تستدعي تدخلاً فورياً</p>
+        </div>
+
+        <!-- 6. Avg Completion -->
+        <div class="kpi-card kpi-avgtime">
+          <p class="kpi-label">متوسط الإنجاز</p>
+          <span class="kpi-num" id="statAvgTime">—</span>
+          <p class="kpi-desc">وقت إغلاق البلاغ</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="d-section">
+      <div class="d-section-title">
+        <i class="fas fa-chart-line"></i> الإحصائيات والرسوم البيانية
+      </div>
+      <div class="charts-grid">
+        <!-- Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">البلاغات حسب النوع</div>
+              <div class="chart-card-sub">توزيع البلاغات على أنواع المشاكل</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap" style="height:240px">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+        <!-- Doughnut Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">توزيع الحالات</div>
+              <div class="chart-card-sub">نسبة كل حالة</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="doughnutChart"></canvas>
+          </div>
+        </div>
+        <!-- Line Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <div class="chart-card-title">البلاغات الشهرية</div>
+              <div class="chart-card-sub">آخر 6 أشهر</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="d-section">
+      <div class="d-section-title">
+        <i class="fas fa-map-marked-alt"></i> خريطة البلاغات
+      </div>
+      <div class="d-map-section">
+        <div class="d-map-header">
+          <span style="font-size:14px;font-weight:600">مواقع البلاغات على الخريطة</span>
+          <div style="display:flex;gap:12px;align-items:center;font-size:12px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:5px">
+              <span style="width:10px;height:10px;background:#f59e0b;border-radius:50%;display:inline-block"></span>قيد الانتظار
+            </span>
+            <span style="display:flex;align-items:center;gap:5px">
+              <span style="width:10px;height:10px;background:#3b82f6;border-radius:50%;display:inline-block"></span>قيد التنفيذ
+            </span>
+            <span style="display:flex;align-items:center;gap:5px">
+              <span style="width:10px;height:10px;background:#10b981;border-radius:50%;display:inline-block"></span>مكتمل
+            </span>
+            <span style="display:flex;align-items:center;gap:5px">
+              <span style="width:10px;height:10px;background:#ef4444;border-radius:50%;display:inline-block"></span>مرفوض
+            </span>
+          </div>
+        </div>
+        <div id="dashboardMap"></div>
+      </div>
+    </div>
+
+    <!-- REPORTS SECTION: Filter + Table unified -->
+    <div class="d-section" style="padding-bottom:48px">
+
+      <div class="d-section-title">
+        <i class="fas fa-table"></i> قائمة البلاغات
+      </div>
+
+      <!-- ══════════════════════════════════════════════ -->
+      <!-- DARK FILTER BAR                               -->
+      <!-- ══════════════════════════════════════════════ -->
+      <div class="reports-filter">
+
+        <!-- Header: title + live count + action buttons -->
+        <div class="rfilter-header">
+
+          <div class="rfilter-title">
+            <i class="fas fa-sliders-h"></i>
+            <span>تصفية البلاغات</span>
+            <span class="rfilter-count" id="resultsCount">0 نتيجة</span>
+          </div>
+
+          <div class="rfilter-actions">
+            <button class="btn-dk-ghost" onclick="clearFilters()">
+              <i class="fas fa-times-circle"></i> مسح الفلاتر
+            </button>
+            <button class="btn-dk-outline" onclick="exportCSV()">
+              <i class="fas fa-file-download"></i> تصدير CSV
+            </button>
+            <button class="btn-dk-primary" onclick="renderDashboard()">
+              <i class="fas fa-sync-alt"></i> تحديث
+            </button>
+          </div>
+
+        </div>
+
+        <div class="rfilter-divider"></div>
+
+        <!-- Row 1: Search + Status + Priority + Type + Employee -->
+        <div class="rfilter-row-1">
+
+          <div class="rfilter-search">
+            <i class="fas fa-search rfilter-search-icon"></i>
+            <input
+              type="text"
+              id="fSearch"
+              class="form-control-dk rfilter-search-input"
+              placeholder="بحث برقم البلاغ أو النوع أو الوصف..."
+              oninput="onFilterChange()"
+              autocomplete="off"
+            >
+          </div>
+
+          <select id="fStatus" class="form-control-dk" onchange="onFilterChange()">
+            <option value="">كل الحالات</option>
+          </select>
+
+          <select id="fPriority" class="form-control-dk" onchange="onFilterChange()">
+            <option value="">كل الأولويات</option>
+          </select>
+
+          <select id="fType" class="form-control-dk" onchange="onFilterChange()">
+            <option value="">كل الأنواع</option>
+          </select>
+
+          <input
+            type="text"
+            id="fEmployee"
+            class="form-control-dk"
+            placeholder="اسم الموظف..."
+            oninput="onFilterChange()"
+            autocomplete="off"
+          >
+
+        </div>
+
+        <!-- Row 2: Date range + location toggle -->
+        <div class="rfilter-row-2">
+
+          <div class="rfilter-date-group">
+            <label class="rfilter-label" for="fDateFrom">
+              <i class="fas fa-calendar-alt"></i> من تاريخ
+            </label>
+            <input
+              type="date"
+              id="fDateFrom"
+              class="form-control-dk"
+              onchange="onFilterChange()"
+            >
+          </div>
+
+          <div class="rfilter-date-group">
+            <label class="rfilter-label" for="fDateTo">
+              <i class="fas fa-calendar-check"></i> إلى تاريخ
+            </label>
+            <input
+              type="date"
+              id="fDateTo"
+              class="form-control-dk"
+              onchange="onFilterChange()"
+            >
+          </div>
+
+          <label class="rfilter-toggle-group" for="fOnlyLoc">
+            <label class="toggle-switch">
+              <input type="checkbox" id="fOnlyLoc" onchange="onFilterChange()">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="rfilter-toggle-label">
+              <i class="fas fa-map-marker-alt" style="margin-left:4px;opacity:.7"></i>
+              البلاغات ذات الموقع فقط
+            </span>
+          </label>
+
+        </div>
+      </div>
+      <!-- END DARK FILTER BAR -->
+
+      <!-- REPORTS TABLE -->
+      <div class="table-card">
+        <div class="table-card-header">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:14px;font-weight:700">البلاغات المسجلة</span>
+            <span style="font-size:12px;color:var(--lt-text-muted)">
+              <span id="tableResultsCount">0</span> سجل
+            </span>
+          </div>
+          <a href="report.html" class="btn btn-primary-dash btn-sm" target="_blank">
+            <i class="fas fa-plus"></i> إضافة بلاغ
+          </a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم البلاغ</th>
+                <th>النوع</th>
+                <th>الأولوية</th>
+                <th>الموظف المكلف</th>
+                <th>الحالة</th>
+                <th>تاريخ التقديم</th>
+                <th>الموقع</th>
+                <th style="text-align:left">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody">
+              <tr>
+                <td colspan="8">
+                  <div class="empty-table">
+                    <i class="fas fa-spinner fa-spin"></i> جاري التحميل…
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <span style="font-size:13px;color:var(--lt-text-muted)" id="pageInfo">صفحة 1 من 1</span>
+          <div class="pagination-buttons" id="paginationButtons"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- IMAGE MODAL -->
+  <div class="modal-overlay" id="imageModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="imgModalTitle">عرض الصورة</h3>
+        <button class="modal-close" onclick="closeModal('imageModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body img-modal-wrap">
+        <img id="modalImage" src="" alt="صورة البلاغ">
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* Auth guard is inside initDashboard */
+      initDashboard();
+
+      /* Populate filter selects */
+      populateStatusSelect(document.getElementById('fStatus'), true);
+      populatePrioritySelect(document.getElementById('fPriority'), true);
+      populateTypeSelect(document.getElementById('fType'), true);
+
+      /* Init map after a small delay to ensure the element is rendered */
+      setTimeout(initDashboardMap, 100);
+    });
+
+    function doLogout() {
+      logout();
+      showToast('تم تسجيل الخروج', 'info');
+      setTimeout(() => window.location.href = 'login.html', 600);
+    }
+  </script>
+</body>
+</html>

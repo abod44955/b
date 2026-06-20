@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بلغنا | منصة البلاغات البلدية</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="page-citizen">
+
+  <!-- HEADER -->
+  <header class="c-header">
+    <div class="container">
+      <a href="index.html" class="c-logo">
+        <img src="logo.png" alt="بلغنا" class="site-logo">
+      </a>
+      <nav class="c-nav">
+        <a href="login.html" class="btn btn-green btn-sm"><i class="fas fa-sign-in-alt"></i> دخول البلدية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-shield-alt"></i> منصة البلاغات البلدية الرسمية
+        </div>
+        <h1 class="hero-title">
+          شريكنا في تحسين
+          <span class="text-green">مدينتنا</span>
+        </h1>
+        <p class="hero-desc">
+          رصدك للمشكلة هو أول خطوة لحلها. ساهم معنا بتقديم بلاغ عن أي عطل أو مخالفة في ثوانٍ وتابع الحل خطوة بخطوة.
+        </p>
+        <div class="hero-actions">
+          <a href="#citizenHub" onclick="showCitizenTab('report')" class="btn btn-green btn-xl">
+            <i class="fas fa-plus-circle"></i> قدم بلاغك الآن
+          </a>
+          <a href="#citizenHub" onclick="showCitizenTab('track')" class="btn btn-outline-white btn-xl">
+            <i class="fas fa-search"></i> تابع بلاغك
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="s-how-it-works">
+    <div class="container">
+      <div class="section-header how-header">
+        <h2>شلون يصير <span class="text-green">التبليغ؟</span></h2>
+        <p>بثلاث خطوات بسيطة تگدر توصل البلاغ للبلدية ويتابعونه المختصين مباشرة.</p>
+      </div>
+      <div class="how-process">
+        <div class="how-process-line"></div>
+
+        <div class="how-process-step">
+          <div class="how-process-circle">
+            <i class="fas fa-camera"></i>
+            <span class="how-process-num">01</span>
+          </div>
+          <div class="how-process-info">
+            <h3>صوّر المشكلة</h3>
+            <p>التقط صورة واضحة للعطل أو المخالفة حتى تكون تفاصيل البلاغ أدق.</p>
+          </div>
+        </div>
+
+        <div class="how-process-step">
+          <div class="how-process-circle">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="how-process-num">02</span>
+          </div>
+          <div class="how-process-info">
+            <h3>حدد الموقع</h3>
+            <p>فعّل موقعك أو اختر المكان من الخريطة حتى يوصل الفريق للمكان الصحيح.</p>
+          </div>
+        </div>
+
+        <div class="how-process-step">
+          <div class="how-process-circle">
+            <i class="fas fa-paper-plane"></i>
+            <span class="how-process-num">03</span>
+          </div>
+          <div class="how-process-info">
+            <h3>أرسل وتابع</h3>
+            <p>بعد الإرسال تحصل على رقم بلاغ تكدر تتابع بيه حالة المعالجة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIZEN HUB: Tab Switcher -->
+  <section class="s-citizen-hub" id="citizenHub">
+    <div class="container">
+      <div class="ctab-pill">
+        <div class="ctab-indicator" id="ctabIndicator"></div>
+        <button class="ctab-btn report-tab active" id="ctabReport" onclick="showCitizenTab('report')">
+          <i class="fas fa-plus-circle"></i>
+          <span>تقديم بلاغ جديد</span>
+        </button>
+        <button class="ctab-btn track-tab" id="ctabTrack" onclick="showCitizenTab('track')">
+          <i class="fas fa-search"></i>
+          <span>تتبع البلاغ</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACK PANEL -->
+  <section class="s-track ctab-panel" id="trackPanel">
+    <div class="container">
+      <div class="track-card">
+        <div class="track-card-icon"><i class="fas fa-search"></i></div>
+        <h3>تابع حالة بلاغك</h3>
+        <p>أدخل رقم البلاغ الذي استلمته عند تقديم البلاغ للاستعلام عن حالته الحالية</p>
+        <div class="track-input-group">
+          <input
+            type="text"
+            id="trackInput"
+            class="track-input"
+            placeholder="RPT-1001"
+            maxlength="10"
+            autocomplete="off"
+          >
+          <button class="btn btn-green" onclick="searchReport()">
+            <i class="fas fa-search"></i> بحث
+          </button>
+        </div>
+        <div id="trackError" class="track-error hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT PANEL -->
+  <section class="s-report-inline ctab-panel active" id="reportPanel">
+    <div class="container">
+
+      <div class="section-header">
+        <h2>تقديم <span class="text-green">بلاغ جديد</span></h2>
+        <p>أكمل النموذج أدناه لتقديم بلاغك، وستتولى البلدية المتابعة فور الاستلام</p>
+      </div>
+
+      <div class="report-layout">
+
+        <!-- MAIN FORM CARD -->
+        <div class="report-card">
+          <h2 class="report-card-title">
+            <i class="fas fa-file-alt"></i>
+            بيانات البلاغ
+          </h2>
+
+          <!-- Report Type -->
+          <div class="form-group">
+            <label class="form-label" for="hrType">
+              <i class="fas fa-tag" style="margin-left:6px;color:var(--green)"></i>
+              نوع البلاغ <span style="color:#ef4444">*</span>
+            </label>
+            <select id="hrType" class="form-control form-control-dark" required>
+              <option value="" disabled selected>اختر نوع المشكلة</option>
+            </select>
+          </div>
+
+          <!-- Priority -->
+          <div class="form-group">
+            <label class="form-label" for="hrPriority">
+              <i class="fas fa-exclamation-triangle" style="margin-left:6px;color:var(--orange)"></i>
+              درجة الأولوية <span style="color:#ef4444">*</span>
+            </label>
+            <select id="hrPriority" class="form-control form-control-dark" required>
+              <option value="" disabled selected>حدد مستوى الأولوية</option>
+            </select>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label" for="hrDesc">
+              <i class="fas fa-align-right" style="margin-left:6px;color:var(--green)"></i>
+              وصف المشكلة <span style="color:#ef4444">*</span>
+            </label>
+            <textarea
+              id="hrDesc"
+              class="form-control form-control-dark"
+              rows="5"
+              placeholder="اذكر تفاصيل المشكلة بوضوح: موقعها الدقيق، متى بدأت، وأي معلومات مفيدة لفريق الصيانة…"
+              required
+            ></textarea>
+            <div style="display:flex;justify-content:flex-end;margin-top:6px">
+              <span id="hrCharCount" style="font-size:12px;color:var(--dk-text-dim)">0 / 500</span>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-map-marker-alt" style="margin-left:6px;color:var(--green)"></i>
+              الموقع الجغرافي
+            </label>
+            <div class="location-btn-group">
+              <button type="button" class="btn btn-outline-white btn-sm" id="hrGeoBtn" onclick="hrGetMyLocation(this)">
+                <i class="fas fa-crosshairs"></i> حدد موقعي الحالي
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="hrClearLocation()">
+                <i class="fas fa-times"></i> مسح الموقع
+              </button>
+            </div>
+            <div id="hrCoords" class="location-coords" style="display:none">
+              <div class="coord-badge">خط العرض: <span id="hrLat">—</span></div>
+              <div class="coord-badge">خط الطول: <span id="hrLng">—</span></div>
+            </div>
+            <div id="hrMap"></div>
+            <p style="font-size:12px;color:var(--dk-text-dim);margin-top:8px">
+              <i class="fas fa-info-circle" style="margin-left:4px"></i>
+              اضغط على الخريطة لتحديد الموقع يدوياً أو استخدم زر "حدد موقعي"
+            </p>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-camera" style="margin-left:6px;color:var(--green)"></i>
+              صورة المشكلة (اختياري)
+            </label>
+            <div id="hrUploadArea" class="upload-area">
+              <input type="file" id="hrImageInput" accept="image/*" capture="environment">
+              <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+              <p class="upload-text">
+                <strong>اضغط لرفع صورة</strong> أو التقط صورة بالكاميرا
+              </p>
+              <p class="upload-hint">PNG، JPG، WEBP — الحجم الأقصى 5 ميجابايت</p>
+            </div>
+            <div id="hrPreviewWrap" class="image-preview-wrap" style="display:none">
+              <img id="hrImagePreview" alt="معاينة الصورة">
+              <button class="image-preview-remove" onclick="hrRemoveImage()" type="button">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="button" class="btn btn-green btn-full btn-lg" onclick="hrSubmitReport()" id="hrSubmitBtn">
+            <i class="fas fa-paper-plane"></i> إرسال البلاغ
+          </button>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="report-sidebar">
+          <div class="info-card">
+            <h4><i class="fas fa-info-circle" style="margin-left:6px;color:var(--green)"></i>خطوات التقديم</h4>
+            <div class="info-step">
+              <div class="step-num">١</div>
+              <div class="step-text">اختر نوع المشكلة ودرجة أولويتها من القوائم المنسدلة</div>
+            </div>
+            <div class="info-step">
+              <div class="step-num">٢</div>
+              <div class="step-text">اكتب وصفاً واضحاً للمشكلة مع ذكر الموقع الدقيق</div>
+            </div>
+            <div class="info-step">
+              <div class="step-num">٣</div>
+              <div class="step-text">حدد موقعك على الخريطة أو السماح بالوصول لموقعك</div>
+            </div>
+            <div class="info-step">
+              <div class="step-num">٤</div>
+              <div class="step-text">أرفق صورة للمشكلة إن أمكن لتسريع المعالجة</div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h4><i class="fas fa-clock" style="margin-left:6px;color:var(--orange)"></i>أوقات الاستجابة</h4>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="badge badge-emergency">طارئة</span>
+                <span style="font-size:13px;color:var(--dk-text-muted)">خلال ساعة</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="badge badge-high">عالية</span>
+                <span style="font-size:13px;color:var(--dk-text-muted)">خلال 24 ساعة</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="badge badge-medium">متوسطة</span>
+                <span style="font-size:13px;color:var(--dk-text-muted)">خلال 3 أيام</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="badge badge-low">منخفضة</span>
+                <span style="font-size:13px;color:var(--dk-text-muted)">خلال أسبوع</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="s-features">
+    <div class="container">
+      <div class="section-header">
+        <h2>لماذا <span class="text-green">بلغنا؟</span></h2>
+        <p>منصة متكاملة تربط المواطن بالبلدية بشكل فعال وشفاف</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon fi-green">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>سهولة</h3>
+          <p>بلاغ في 3 خطوات — اختر النوع، حدد الموقع، أرسل البلاغ خلال دقيقة واحدة فقط.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-orange">
+            <i class="fas fa-paper-plane"></i>
+          </div>
+          <h3>سرعة</h3>
+          <p>وصول فوري للمختصين مع توجيه البلاغ تلقائياً للقسم المعني للمعالجة الفورية.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-blue">
+            <i class="fas fa-eye"></i>
+          </div>
+          <h3>شفافية</h3>
+          <p>تابع حالة بلاغك في كل خطوة من الاستلام حتى الحل الكامل مع سجل نشاط تفصيلي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT TYPES SECTION -->
+   <!--
+  <section class="s-types">
+    <div class="container">
+      <div class="section-header">
+        <h2>أنواع <span class="text-green">البلاغات</span></h2>
+        <p>نستقبل بلاغات في جميع قطاعات الخدمات البلدية</p>
+      </div>
+      <div class="types-grid">
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-lightbulb"></i></div>
+          <span>إنارة عامة</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-road"></i></div>
+          <span>طرق وأرصفة</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-trash"></i></div>
+          <span>نفايات ونظافة</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-water"></i></div>
+          <span>تسربات مياه</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-car-crash"></i></div>
+          <span>حوادث</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-building"></i></div>
+          <span>مخالفات بناء</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-tree"></i></div>
+          <span>حدائق وملاعب</span>
+        </div>
+        <div class="type-chip">
+          <div class="type-chip-icon"><i class="fas fa-exclamation-circle"></i></div>
+          <span>أخرى</span>
+        </div>
+      </div>
+    </div>
+  </section>   -->
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay modal-dark" id="hrSuccessModal">
+    <div class="modal modal-dark" style="background:var(--dk-surface);color:var(--dk-text)">
+      <div class="modal-body" style="text-align:center;padding:40px 36px">
+        <div class="success-modal-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">تم إرسال البلاغ بنجاح!</h2>
+        <p style="color:var(--dk-text-muted);font-size:14px;margin-bottom:4px">رقم بلاغك هو:</p>
+        <div class="report-id-display">
+          <span class="report-id-code" id="hrSuccessId">—</span>
+        </div>
+        <p style="color:var(--dk-text-muted);font-size:13px;margin-bottom:28px;line-height:1.7">
+          احتفظ بهذا الرقم لمتابعة حالة بلاغك.<br>سيتم التواصل معك خلال الفترة الزمنية المحددة.
+        </p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a id="hrTrackLink" href="track.html" class="btn btn-green btn-lg">
+            <i class="fas fa-search"></i> تتبع البلاغ
+          </a>
+          <button class="btn btn-outline-white" onclick="closeModal('hrSuccessModal');hrResetForm()">
+            <i class="fas fa-plus"></i> بلاغ جديد
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="c-footer">
+    <div class="container">
+      <p>© 2026 بلغنا — منصة البلاغات البلدية &nbsp;|&nbsp; جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    /* ── HOME REPORT FORM STATE ─────────────── */
+    let hrMap    = null;
+    let hrMarker = null;
+    let hrLat    = null;
+    let hrLng    = null;
+    let hrImg    = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* Populate selects */
+      populateTypeSelect(document.getElementById('hrType'));
+      populatePrioritySelect(document.getElementById('hrPriority'));
+
+      /* Lazy-init Leaflet map when report panel scrolls into view */
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) {
+          hrMap = createLeafletMap('hrMap', 24.7136, 46.6753, 12);
+          hrMap.on('click', e => hrSetLocation(e.latlng.lat, e.latlng.lng));
+          obs.disconnect();
+        }
+      }, { threshold: 0.05 }).observe(document.getElementById('reportPanel'));
+
+      /* Character counter */
+      const desc = document.getElementById('hrDesc');
+      const cnt  = document.getElementById('hrCharCount');
+      desc.addEventListener('input', () => {
+        cnt.textContent = `${desc.value.length} / 500`;
+        cnt.style.color = desc.value.length > 500 ? '#ef4444' : '';
+      });
+
+      /* Image input change */
+      const imgInput = document.getElementById('hrImageInput');
+      imgInput.addEventListener('change', async () => {
+        if (!imgInput.files[0]) return;
+        const file = imgInput.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          showToast('حجم الصورة يتجاوز 5 ميجابايت', 'error');
+          return;
+        }
+        try {
+          hrImg = await fileToBase64(file);
+          document.getElementById('hrImagePreview').src = hrImg;
+          document.getElementById('hrUploadArea').style.display  = 'none';
+          document.getElementById('hrPreviewWrap').style.display = 'block';
+          showToast('تم اختيار الصورة', 'success');
+        } catch { showToast('تعذر قراءة الملف', 'error'); }
+      });
+
+      /* Drag & drop */
+      const area = document.getElementById('hrUploadArea');
+      area.addEventListener('dragover',  e => { e.preventDefault(); area.classList.add('drag-over'); });
+      area.addEventListener('dragleave', ()  => area.classList.remove('drag-over'));
+      area.addEventListener('drop', e => {
+        e.preventDefault();
+        area.classList.remove('drag-over');
+        if (e.dataTransfer.files.length) {
+          imgInput.files = e.dataTransfer.files;
+          imgInput.dispatchEvent(new Event('change'));
+        }
+      });
+
+      /* Track search enter key */
+      document.getElementById('trackInput').addEventListener('keydown', e => {
+        if (e.key === 'Enter') searchReport();
+      });
+    });
+
+    /* ── LOCATION ───────────────────────────── */
+    function hrSetLocation(lat, lng) {
+      hrLat = lat; hrLng = lng;
+      if (hrMarker) hrMap.removeLayer(hrMarker);
+      hrMarker = L.marker([lat, lng], {
+        icon: L.divIcon({
+          html: '<div style="width:20px;height:20px;background:#009b72;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,0.4)"></div>',
+          className: '',
+          iconSize: [20, 20],
+          iconAnchor: [10, 10]
+        })
+      }).addTo(hrMap);
+      hrMap.setView([lat, lng], 15);
+      document.getElementById('hrLat').textContent = lat.toFixed(6);
+      document.getElementById('hrLng').textContent = lng.toFixed(6);
+      document.getElementById('hrCoords').style.display = 'flex';
+    }
+
+    async function hrGetMyLocation(btn) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحديد…';
+      try {
+        const pos = await getCurrentLocation();
+        hrSetLocation(pos.lat, pos.lng);
+        showToast('تم تحديد موقعك بنجاح', 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-crosshairs"></i> حدد موقعي الحالي';
+      }
+    }
+
+    function hrClearLocation() {
+      hrLat = null; hrLng = null;
+      if (hrMarker) { hrMap.removeLayer(hrMarker); hrMarker = null; }
+      document.getElementById('hrCoords').style.display = 'none';
+    }
+
+    /* ── IMAGE ──────────────────────────────── */
+    function hrRemoveImage() {
+      hrImg = null;
+      document.getElementById('hrImageInput').value = '';
+      document.getElementById('hrImagePreview').src  = '';
+      document.getElementById('hrPreviewWrap').style.display  = 'none';
+      document.getElementById('hrUploadArea').style.display   = 'block';
+    }
+
+    /* ── FORM RESET ─────────────────────────── */
+    function hrResetForm() {
+      document.getElementById('hrType').value     = '';
+      document.getElementById('hrPriority').value = '';
+      document.getElementById('hrDesc').value     = '';
+      document.getElementById('hrCharCount').textContent = '0 / 500';
+      document.getElementById('hrCharCount').style.color = '';
+      hrClearLocation();
+      hrRemoveImage();
+    }
+
+    /* ── SUBMIT ─────────────────────────────── */
+    function hrSubmitReport() {
+      const type     = document.getElementById('hrType').value;
+      const priority = document.getElementById('hrPriority').value;
+      const desc     = document.getElementById('hrDesc').value.trim();
+
+      if (!type)             { showToast('يرجى اختيار نوع البلاغ', 'error');              return; }
+      if (!priority)         { showToast('يرجى اختيار درجة الأولوية', 'error');            return; }
+      if (!desc)             { showToast('يرجى كتابة وصف للمشكلة', 'error');               return; }
+      if (desc.length > 500) { showToast('الوصف يتجاوز الحد الأقصى (500 حرف)', 'error'); return; }
+
+      const btn = document.getElementById('hrSubmitBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> جاري الإرسال…';
+
+      const id  = generateReportId();
+      const now = new Date().toISOString();
+
+      addReport({
+        id, type,
+        description: desc,
+        lat: hrLat, lng: hrLng,
+        image: hrImg,
+        status:     'قيد الانتظار',
+        priority,
+        assignedTo: '', notes: '',
+        createdAt:  now, updatedAt: now,
+        activityLog: [{
+          timestamp:    now,
+          action:       'تم استلام البلاغ',
+          user:         'النظام',
+          statusChange: { from: null, to: 'قيد الانتظار' },
+          note:         null,
+          image:        null
+        }]
+      });
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال البلاغ';
+        document.getElementById('hrSuccessId').textContent   = id;
+        document.getElementById('hrTrackLink').href          = `track.html?id=${id}`;
+        openModal('hrSuccessModal');
+      }, 800);
+    }
+
+    /* ── TAB SWITCHER ───────────────────────── */
+    function showCitizenTab(tab) {
+      const reportPanel = document.getElementById('reportPanel');
+      const trackPanel  = document.getElementById('trackPanel');
+      const btnReport   = document.getElementById('ctabReport');
+      const btnTrack    = document.getElementById('ctabTrack');
+      const indicator   = document.getElementById('ctabIndicator');
+
+      if (tab === 'track') {
+        reportPanel.classList.remove('active');
+        trackPanel.classList.add('active');
+        btnReport.classList.remove('active');
+        btnTrack.classList.add('active');
+        indicator.classList.add('on-track');
+      } else {
+        trackPanel.classList.remove('active');
+        reportPanel.classList.add('active');
+        btnTrack.classList.remove('active');
+        btnReport.classList.add('active');
+        indicator.classList.remove('on-track');
+        /* Re-measure map after panel becomes visible */
+        setTimeout(() => {
+          if (hrMap) hrMap.invalidateSize();
+        }, 300);
+      }
+    }
+
+    /* ── TRACK SEARCH ───────────────────────── */
+    function searchReport() {
+      const val = document.getElementById('trackInput').value.trim().toUpperCase();
+      const err = document.getElementById('trackError');
+      err.classList.add('hidden');
+      if (!val) {
+        err.textContent = 'يرجى إدخال رقم البلاغ';
+        err.classList.remove('hidden');
+        return;
+      }
+      window.location.href = `track.html?id=${encodeURIComponent(val)}`;
+    }
+  </script>
+</body>
+</html>

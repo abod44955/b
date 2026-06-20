@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إدارة البلاغ — بلغنا</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="page-admin">
+
+  <!-- DASHBOARD HEADER -->
+  <header class="d-header">
+    <div class="container">
+      <a href="dashboard.html" class="d-logo">
+        <img src="logo.png" alt="بلغنا" class="site-logo">
+        <div class="d-logo-sub">لوحة تحكم البلدية</div>
+      </a>
+      <div class="d-nav">
+        <div class="d-user-info">
+          <div class="d-user-avatar" id="adminInitials">م</div>
+          <span id="adminName">مدير النظام</span>
+        </div>
+        <button class="btn btn-ghost-dark btn-sm" onclick="doLogout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+      <a href="dashboard.html"><i class="fas fa-home" style="margin-left:4px"></i>لوحة التحكم</a>
+      <span class="breadcrumb-sep"><i class="fas fa-chevron-left"></i></span>
+      <span class="breadcrumb-current" id="pageTitle">إدارة البلاغ</span>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="d-page-title" style="margin-bottom:24px">
+      <h1 id="detailId" style="font-size:22px">إدارة البلاغ</h1>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap">
+        <span id="detailStatusBadge"></span>
+        <span id="detailPriorityBadge"></span>
+        <span style="font-size:13px;color:var(--lt-text-muted)">
+          <i class="fas fa-tag" style="margin-left:4px"></i><span id="detailType"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="details-layout">
+
+      <!-- LEFT: MANAGEMENT FORM -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+
+        <!-- Report Summary Card -->
+        <div class="d-card">
+          <div class="d-card-header">
+            <div class="d-card-header-icon"><i class="fas fa-file-alt"></i></div>
+            <h3>ملخص البلاغ</h3>
+          </div>
+          <div class="d-card-body">
+            <div class="details-meta-grid" style="margin-bottom:20px">
+              <div class="meta-item">
+                <div class="meta-label">تاريخ الإنشاء</div>
+                <div class="meta-value" id="detailDate">—</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">آخر تحديث</div>
+                <div class="meta-value" id="detailUpdated">—</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">الموظف المكلف</div>
+                <div class="meta-value" id="detailAssigned">غير محدد</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">الموقع</div>
+                <div class="meta-value" id="detailLocation">—</div>
+              </div>
+            </div>
+            <div>
+              <div class="meta-label" style="margin-bottom:8px">وصف المشكلة</div>
+              <p id="detailDesc" style="font-size:14px;color:var(--lt-text-muted);line-height:1.7;background:var(--lt-hover);padding:14px;border-radius:var(--r-md)">—</p>
+            </div>
+            <!-- Report image -->
+            <div style="margin-top:20px" id="detailImage"></div>
+          </div>
+        </div>
+
+        <!-- Management Form -->
+        <div class="d-card">
+          <div class="d-card-header">
+            <div class="d-card-header-icon"><i class="fas fa-pen"></i></div>
+            <h3>إجراءات الإدارة</h3>
+          </div>
+          <div class="d-card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label class="form-label" for="manageStatus">
+                  <i class="fas fa-flag" style="margin-left:6px;color:var(--green)"></i>
+                  الحالة
+                </label>
+                <select id="manageStatus" class="form-control form-control-light"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="managePriority">
+                  <i class="fas fa-exclamation-triangle" style="margin-left:6px;color:var(--orange)"></i>
+                  الأولوية
+                </label>
+                <select id="managePriority" class="form-control form-control-light"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="manageAssigned">
+                <i class="fas fa-user-check" style="margin-left:6px;color:var(--green)"></i>
+                تكليف موظف
+              </label>
+              <select id="manageAssigned" class="form-control form-control-light"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="manageNotes">
+                <i class="fas fa-sticky-note" style="margin-left:6px;color:var(--orange)"></i>
+                ملاحظات الإدارة
+              </label>
+              <textarea
+                id="manageNotes"
+                class="form-control form-control-light"
+                rows="4"
+                placeholder="أضف ملاحظات أو تعليمات لفريق العمل…"
+              ></textarea>
+            </div>
+
+            <!-- Completion Image Upload -->
+            <div class="form-group">
+              <label class="form-label">
+                <i class="fas fa-camera" style="margin-left:6px;color:var(--green)"></i>
+                صورة الإتمام (اختياري)
+              </label>
+              <div class="completion-upload" id="completionUploadArea">
+                <input type="file" id="completionImageInput" accept="image/*">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>اضغط لرفع صورة إتمام العمل</p>
+              </div>
+              <div id="completionImagePreview"></div>
+            </div>
+
+            <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap">
+              <a href="dashboard.html" class="btn btn-ghost-dark">
+                <i class="fas fa-arrow-right" style="margin-left:6px"></i> رجوع
+              </a>
+              <button class="btn btn-primary-dash btn-lg" onclick="saveManageForm()">
+                <i class="fas fa-save"></i> حفظ التغييرات
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ACTIVITY LOG -->
+      <div>
+        <div class="d-card" style="position:sticky;top:80px">
+          <div class="d-card-header">
+            <div class="d-card-header-icon"><i class="fas fa-history"></i></div>
+            <h3>سجل النشاط</h3>
+          </div>
+          <div id="activityLog" style="max-height:600px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- IMAGE MODAL -->
+  <div class="modal-overlay" id="imageModal">
+    <div class="modal" style="max-width:700px">
+      <div class="modal-header">
+        <h3 id="imgModalTitle">عرض الصورة</h3>
+        <button class="modal-close" onclick="closeModal('imageModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body img-modal-wrap">
+        <img id="modalImage" src="" alt="صورة">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initReportDetails();
+      initCompletionUpload();
+
+      const user = getLoggedUser();
+      if (user) {
+        const nameEl = document.getElementById('adminName');
+        const initEl = document.getElementById('adminInitials');
+        if (nameEl) nameEl.textContent = user.name;
+        if (initEl) initEl.textContent = user.name.charAt(0);
+      }
+    });
+
+    function doLogout() {
+      logout();
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>
